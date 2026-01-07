@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Smart Calculator - RaKiB</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body data-language="bn" data-theme="light">
+    <div class="container">
+        <!-- হেডার -->
+        <header class="header">
+            <div class="app-title">
+                <h1 id="appTitle">Smart Calculator</h1>
+                <p class="designer">Design by <strong>OnestopBD</strong></p>
+            </div>
+            
+            <div class="controls">
+                <button id="langToggle" class="control-btn" title="বাংলা/English">
+                    <span id="langText">বাংলা</span>
+                    <span id="langIcon">🇧🇩</span>
+                </button>
+                
+                <button id="themeToggle" class="control-btn" title="ডার্ক/লাইট">
+                    <span id="themeIcon">🌙</span>
+                </button>
+                
+                <button id="soundToggle" class="control-btn" title="সাউন্ড">
+                    <span id="soundIcon">🔊</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- ইউজার সেকশন -->
+        <div class="user-section">
+            <div class="user-info">
+                <span id="welcomeText">Welcome, </span>
+                <span id="userName">CHECK ID</span>
+            </div>
+            <button id="changeUserBtn" class="user-btn" data-text-bn="পরিবর্তন" data-text-en="Change">
+                Change
+            </button>
+        </div>
+
+        <!-- ডিসপ্লে -->
+        <div class="display">
+            <div class="history" id="historyDisplay"></div>
+            <div class="result">
+                <div class="expression" id="expressionDisplay"></div>
+                <div class="current" id="currentDisplay">0</div>
+            </div>
+        </div>
+
+        <!-- বোতাম কন্টেইনার -->
+        <div class="buttons-container">
+            <!-- প্রথম সারি -->
+            <div class="button-row">
+                <button class="btn func-btn" data-action="clear">
+                    <span class="btn-text">C</span>
+                    <span class="btn-label" data-text-bn="ক্লিয়ার" data-text-en="Clear">Clear</span>
+                </button>
+                <button class="btn func-btn" data-action="delete">
+                    <span class="btn-text">⌫</span>
+                    <span class="btn-label" data-text-bn="ডিলিট" data-text-en="Delete">Delete</span>
+                </button>
+                <button class="btn func-btn" data-action="percent">
+                    <span class="btn-text">%</span>
+                    <span class="btn-label" data-text-bn="শতকরা" data-text-en="Percent">Percent</span>
+                </button>
+                <button class="btn op-btn" data-operation="÷">
+                    <span class="btn-text">÷</span>
+                    <span class="btn-label" data-text-bn="ভাগ" data-text-en="Divide">Divide</span>
+                </button>
+            </div>
+
+            <!-- দ্বিতীয় সারি -->
+            <div class="button-row">
+                <button class="btn num-btn" data-number="7">
+                    <span class="btn-text">7</span>
+                </button>
+                <button class="btn num-btn" data-number="8">
+                    <span class="btn-text">8</span>
+                </button>
+                <button class="btn num-btn" data-number="9">
+                    <span class="btn-text">9</span>
+                </button>
+                <button class="btn op-btn" data-operation="×">
+                    <span class="btn-text">×</span>
+                    <span class="btn-label" data-text-bn="গুণ" data-text-en="Multiply">Multiply</span>
+                </button>
+            </div>
+
+            <!-- তৃতীয় সারি -->
+            <div class="button-row">
+                <button class="btn num-btn" data-number="4">
+                    <span class="btn-text">4</span>
+                </button>
+                <button class="btn num-btn" data-number="5">
+                    <span class="btn-text">5</span>
+                </button>
+                <button class="btn num-btn" data-number="6">
+                    <span class="btn-text">6</span>
+                </button>
+                <button class="btn op-btn" data-operation="-">
+                    <span class="btn-text">-</span>
+                    <span class="btn-label" data-text-bn="বিয়োগ" data-text-en="Subtract">Subtract</span>
+                </button>
+            </div>
+
+            <!-- চতুর্থ সারি -->
+            <div class="button-row">
+                <button class="btn num-btn" data-number="1">
+                    <span class="btn-text">1</span>
+                </button>
+                <button class="btn num-btn" data-number="2">
+                    <span class="btn-text">2</span>
+                </button>
+                <button class="btn num-btn" data-number="3">
+                    <span class="btn-text">3</span>
+                </button>
+                <button class="btn op-btn" data-operation="+">
+                    <span class="btn-text">+</span>
+                    <span class="btn-label" data-text-bn="যোগ" data-text-en="Add">Add</span>
+                </button>
+            </div>
+
+            <!-- শেষ সারি -->
+            <div class="button-row">
+                <button class="btn num-btn zero-btn" data-number="0">
+                    <span class="btn-text">0</span>
+                </button>
+                <button class="btn num-btn" data-action="decimal">
+                    <span class="btn-text">.</span>
+                    <span class="btn-label" data-text-bn="দশমিক" data-text-en="Decimal">Decimal</span>
+                </button>
+                <button class="btn equals-btn" data-action="equals">
+                    <span class="btn-text">=</span>
+                    <span class="btn-label" data-text-bn="হিসাব" data-text-en="Equals">Equals</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- অতিরিক্ত ফিচার -->
+        <div class="extra-features">
+            <button class="feature-btn" id="historyBtn">
+                <span class="feature-icon">📜</span>
+                <span class="feature-text" data-text-bn="হিস্ট্রি" data-text-en="History">History</span>
+            </button>
+            
+            <button class="feature-btn" id="saveBtn">
+                <span class="feature-icon">💾</span>
+                <span class="feature-text" data-text-bn="সেভ" data-text-en="Save">Save</span>
+            </button>
+            
+            <button class="feature-btn" id="scientificBtn">
+                <span class="feature-icon">🔬</span>
+                <span class="feature-text" data-text-bn="সায়েন্টিফিক" data-text-en="Scientific">Scientific</span>
+            </button>
+            
+            <button class="feature-btn" id="shareBtn">
+                <span class="feature-icon">📤</span>
+                <span class="feature-text" data-text-bn="শেয়ার" data-text-en="Share">Share</span>
+            </button>
+        </div>
+
+        <!-- ফুটার -->
+        <footer class="footer">
+            <p class="footer-text">
+                <span id="copyrightText">© 2024 OnestopBD</span> | 
+                <span id="designerText">Design by RaKiB</span> | 
+                <a href="https://www.facebook.com/Rhs.Rakibul" target="_blank" id="facebookText">
+                    Facebook
+                </a>
+            </p>
+        </footer>
+    </div>
+
+    <!-- মডাল উইন্ডোজ -->
+    <div id="userModal" class="modal">
+        <div class="modal-content">
+            <h3 id="userModalTitle">Change User Name</h3>
+            <input type="text" id="nameInput" placeholder="Enter your name">
+            <div class="modal-buttons">
+                <button id="saveNameBtn" class="modal-btn save-btn" data-text-bn="সেভ" data-text-en="Save">Save</button>
+                <button id="cancelNameBtn" class="modal-btn cancel-btn" data-text-bn="বাতিল" data-text-en="Cancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="historyModal" class="modal">
+        <div class="modal-content">
+            <h3 id="historyModalTitle">History</h3>
+            <div class="history-list" id="historyList">
+                <!-- হিস্ট্রি আইটেমগুলো এখানে আসবে -->
+            </div>
+            <div class="modal-buttons">
+                <button id="clearHistoryBtn" class="modal-btn clear-btn" data-text-bn="হিস্ট্রি ক্লিয়ার" data-text-en="Clear History">Clear History</button>
+                <button id="closeHistoryBtn" class="modal-btn close-btn" data-text-bn="বন্ধ" data-text-en="Close">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- সায়েন্টিফিক বোতাম মডাল -->
+    <div id="scientificModal" class="modal">
+        <div class="modal-content">
+            <h3 id="scientificModalTitle">Scientific Functions</h3>
+            <div class="scientific-buttons">
+                <button class="sci-btn" data-sci="sqrt">
+                    <span class="sci-text">√</span>
+                    <span class="sci-label" data-text-bn="বর্গমূল" data-text-en="Square Root">Square Root</span>
+                </button>
+                <button class="sci-btn" data-sci="square">
+                    <span class="sci-text">x²</span>
+                    <span class="sci-label" data-text-bn="বর্গ" data-text-en="Square">Square</span>
+                </button>
+                <button class="sci-btn" data-sci="sin">
+                    <span class="sci-text">sin</span>
+                    <span class="sci-label" data-text-bn="সাইন" data-text-en="Sine">Sine</span>
+                </button>
+                <button class="sci-btn" data-sci="cos">
+                    <span class="sci-text">cos</span>
+                    <span class="sci-label" data-text-bn="কোসাইন" data-text-en="Cosine">Cosine</span>
+                </button>
+                <button class="sci-btn" data-sci="tan">
+                    <span class="sci-text">tan</span>
+                    <span class="sci-label" data-text-bn="ট্যানজেন্ট" data-text-en="Tangent">Tangent</span>
+                </button>
+                <button class="sci-btn" data-sci="log">
+                    <span class="sci-text">log</span>
+                    <span class="sci-label" data-text-bn="লগারিদম" data-text-en="Logarithm">Logarithm</span>
+                </button>
+                <button class="sci-btn" data-sci="pi">
+                    <span class="sci-text">π</span>
+                    <span class="sci-label" data-text-bn="পাই" data-text-en="Pi">Pi</span>
+                </button>
+                <button class="sci-btn" data-sci="factorial">
+                    <span class="sci-text">x!</span>
+                    <span class="sci-label" data-text-bn="ফ্যাক্টোরিয়াল" data-text-en="Factorial">Factorial</span>
+                </button>
+            </div>
+            <button id="closeScientificBtn" class="modal-btn close-btn" data-text-bn="বন্ধ" data-text-en="Close">Close</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
